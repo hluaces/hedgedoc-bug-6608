@@ -1,0 +1,31 @@
+name: hedgedoc-blip
+
+services:
+  database:
+    image: postgres:13-alpine
+    environment:
+      - POSTGRES_USER=hedgedoc
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=hedgedoc
+
+  app:
+    image: quay.io/hedgedoc/hedgedoc:1.12.0
+    environment:
+      - NODE_ENV=production
+      - CMD_PORT=3011
+      - CMD_DOMAIN=127.0.0.1
+      - CMD_URL_ADDPORT=true
+      - CMD_PROTOCOL_USESSL=false
+      - CMD_ALLOW_ANONYMOUS=true
+      - CMD_ALLOW_ANONYMOUS_EDITS=true
+      - CMD_ALLOW_FREEURL=true
+      - CMD_REQUIRE_FREEURL_AUTHENTICATION=false
+      - CMD_DEFAULT_PERMISSION=freely
+      - CMD_CSP_ENABLE=false
+      - CMD_LOGLEVEL=info
+      - CMD_DB_URL=postgres://hedgedoc:password@database:5432/hedgedoc
+      - CMD_SESSION_SECRET=blip
+    ports:
+      - "127.0.0.1:3010:3011"
+    depends_on:
+      - database
